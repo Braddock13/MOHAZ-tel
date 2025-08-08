@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MOHAZ TELECOM - Connecte ton monde avec puissance !</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Orbitron:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Variables et Reset */
+        :root {
+            --primary-color: #0066ff;
+            --primary-dark: #0044cc;
+            --secondary-color: #00ffcc;
+            --dark-bg: #0a0a1a;
+            --light-bg: #f0f8ff;
+            --text-light: #ffffff;
+            --text-dark: #121212;
+            --card-bg: rgba(16, 16, 36, 0.8);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg), #1a1a2e);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 102, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 204, 0.1) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Effet de grille technologique */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 102, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header et Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 26, 0.8);
+            border-bottom: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        header.scrolled {
+            padding: 0.8rem 5%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            margin-right: 15px;
+            filter: drop-shadow(0 0 8px var(--primary-color));
+            animation: pulse 3s infinite;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            position: relative;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Sections communes */
+        section {
+            padding: 100px 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* Page d'accueil */
+        #home {
+            padding-top: 150px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-container {
+            height: 100px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .typing-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            border-right: 2px solid var(--secondary-color);
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: typing 4s steps(40) infinite, blink 0.7s step-end infinite;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            color: #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, var(--primary-color), var(--primary-dark));
+            color: var(--text-light);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.6);
+            background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .tech-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 102, 255, 0.5);
+            object-fit: cover;
+            height: 350px;
+        }
+
+        /* Section Services */
+        #services {
+            background: rgba(10, 15, 30, 0.7);
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 40px 25px;
+            position: relative;
+            z-index: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 102, 255, 0.4);
+            border-color: var(--primary-color);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            z-index: -1;
+            border-radius: 17px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-description {
+            color: #bbb;
+            font-size: 1rem;
+        }
+
+        /* Section À propos */
+        #about {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .about-highlight {
+            background: rgba(0, 102, 255, 0.2);
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 0 10px 10px 0;
+            margin: 25px 0;
+        }
+
+        .about-images {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+        }
+
+        .concert-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 102, 255, 0.5);
+            object-fit: cover;
+            height: 350px;
+        }
+
+        .tech-img-about {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 102, 255, 0.5);
+            align-self: flex-end;
+            object-fit: cover;
+            height: 350px;
+        }
+
+        .about-logo {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            filter: drop-shadow(0 0 15px var(--primary-color));
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Section Contact */
+        #contact {
+            background: rgba(10, 15, 30, 0.7);
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            justify-content: space-between;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p, .contact-details a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background: rgba(20, 25, 45, 0.7);
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Boutons flottants */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: var(--transition);
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 10, 20, 0.95);
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(0, 102, 255, 0.3);
+        }
+
+        .footer-logo {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 50px;
+            filter: drop-shadow(0 0 8px var(--primary-color));
+        }
+
+        .footer-text {
+            color: #aaa;
+            font-size: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                filter: drop-shadow(0 0 8px var(--primary-color));
+            }
+            50% {
+                filter: drop-shadow(0 0 15px var(--primary-color));
+            }
+            100% {
+                filter: drop-shadow(0 0 8px var(--primary-color));
+            }
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes typing {
+            0% { width: 0 }
+            25% { width: 100% }
+            75% { width: 100% }
+            85% { width: 0 }
+            100% { width: 0 }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content, .about-container, .contact-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+            
+            .typing-container {
+                margin: 0 auto 2rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--dark-bg);
+                width: 250px;
+                height: calc(100vh - 80px);
+                padding: 40px 20px;
+                transition: var(--transition);
+                border-left: 1px solid rgba(0, 102, 255, 0.3);
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 20px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+            
+            .typing-text {
+                font-size: 1.8rem;
+            }
+            
+            .about-images {
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            
+            .typing-text {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .whatsapp-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+            
+            .scroll-top {
+                bottom: 80px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Grille technologique en arrière-plan -->
+<div class="tech-grid"></div>
+<!-- Header -->
+<header>
+<div class="logo">
+<img alt="Logo MOHAZ TELECOM" class="logo-img" src="https://i.ibb.co/wNh3pNYg/logo-mohaz.png"/>
+<div class="logo-text">MOHAZ TELECOM</div>
+</div>
+<nav>
+<div class="mobile-menu">
+<i class="fas fa-bars"></i>
+</div>
+<ul>
+<li><a href="#home">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#about">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+<!-- Section Accueil -->
+<section id="home">
+<div class="hero-content">
+<div class="hero-text">
+<h1>Connecte ton monde avec <span>puissance !</span></h1>
+<div class="typing-container">
+<h2 class="typing-text">Téléphones, Accessoires, Wifi, Réparation...</h2>
+</div>
+<p>MOHAZ TELECOM est votre partenaire de confiance pour toutes vos solutions télécom. Des produits de qualité, des services professionnels et un accompagnement personnalisé.</p>
+<a class="btn" href="#services">Découvrir nos services</a>
+</div>
+<div class="hero-image">
+<img alt="Image illustrative tech" class="tech-img" src="https://images.unsplash.com/photo-1512054502232-10a0a035d672?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80"/>
+</div>
+</div>
+</section>
+<!-- Section Services -->
+<section id="services">
+<h2 class="section-title">Nos Services</h2>
+<p class="section-subtitle">Découvrez notre gamme complète de services télécom pour répondre à tous vos besoins en connectivité et technologie mobile.</p>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">
+<i class="fas fa-mobile-alt"></i>
+</div>
+<h3 class="service-title">Vente de Téléphones</h3>
+<p class="service-description">Toutes marques, dernières sorties et modèles reconditionnés. Des smartphones adaptés à tous les budgets et besoins.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">
+<i class="fas fa-headphones"></i>
+</div>
+<h3 class="service-title">Accessoires Télécom</h3>
+<p class="service-description">Étuis, écouteurs, chargeurs, batteries externes et bien plus. Protégez et optimisez votre appareil.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">
+<i class="fas fa-tools"></i>
+</div>
+<h3 class="service-title">Réparation de Téléphones</h3>
+<p class="service-description">Écrans cassés, problèmes de batterie, port de charge défectueux? Notre équipe technique vous aide.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">
+<i class="fas fa-film"></i>
+</div>
+<h3 class="service-title">Films &amp; Contenu Média</h3>
+<p class="service-description">Accédez à une vaste bibliothèque de films, séries et contenus multimédias pour votre divertissement.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">
+<i class="fas fa-wifi"></i>
+</div>
+<h3 class="service-title">Connexion Wifi</h3>
+<p class="service-description">Solutions internet haut débit pour la maison et le bureau. Installation et configuration professionnelles.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">
+<i class="fas fa-sim-card"></i>
+</div>
+<h3 class="service-title">Services Internet</h3>
+<p class="service-description">Forfaits mobiles, cartes SIM et solutions internet mobiles pour rester connecté partout.</p>
+</div>
+</div>
+</section>
+<!-- Section À propos -->
+<section id="about">
+<h2 class="section-title">À Propos de MOHAZ</h2>
+<p class="section-subtitle">Découvrez l'histoire unique derrière MOHAZ TELECOM et son fondateur passionné.</p>
+<div class="about-container">
+<div class="about-content">
+<h3>L'artiste &amp; L'entrepreneur</h3>
+<p>MOHAZ TELECOM est bien plus qu'une entreprise de télécommunications. C'est le fruit d'une passion double : la musique hip-hop et la technologie.</p>
+<div class="about-highlight">
+<p>Mohaz, fondateur de MOHAZ TELECOM, est un artiste hip-hop accompli qui a su fusionner sa passion pour la musique avec son expertise en technologie pour créer une entreprise unique en son genre.</p>
+</div>
+<p>Après des années sur scène à enflammer les foules et à partager son art, Mohaz a décidé d'apporter cette même énergie et créativité dans le monde des télécommunications. Son objectif? Offrir des services qui allient performance technologique et expérience client exceptionnelle.</p>
+<p>Avec MOHAZ TELECOM, vous bénéficiez de l'expertise technique d'une entreprise innovante et de l'énergie créative d'un artiste passionné. Une combinaison unique qui fait toute la différence.</p>
+</div>
+<div class="about-images">
+<img alt="Mohaz en concert" class="concert-img" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80"/>
+<img alt="Image illustrative tech" class="tech-img-about" src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80"/>
+</div>
+</div>
+</section>
+<!-- Section Contact -->
+<section id="contact">
+<h2 class="section-title">Contactez-nous</h2>
+<p class="section-subtitle">Une question, un projet ou besoin d'un devis? Notre équipe est à votre écoute.</p>
+<div class="contact-container">
+<div class="contact-info">
+<h3>Informations de contact</h3>
+<div class="contact-item">
+<div class="contact-icon">
+<i class="fas fa-phone"></i>
+</div>
+<div class="contact-details">
+<h4>Téléphone</h4>
+<p>+226 66 82 27 60</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">
+<i class="fab fa-whatsapp"></i>
+</div>
+<div class="contact-details">
+<h4>WhatsApp</h4>
+<a href="https://wa.me/22666822760" target="_blank">Envoyez-nous un message</a>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">
+<i class="fas fa-map-marker-alt"></i>
+</div>
+<div class="contact-details">
+<h4>Localisation</h4>
+<p>Burkina Faso</p>
+</div>
+</div>
+<div class="contact-item">
+<div class="contact-icon">
+<i class="fas fa-clock"></i>
+</div>
+<div class="contact-details">
+<h4>Horaires d'ouverture</h4>
+<p>Lundi - Samedi: 8h00 - 20h00</p>
+<p>Dimanche: 9h00 - 13h00</p>
+</div>
+</div>
+<div class="social-links">
+<a class="social-link" href="https://www.facebook.com/MohazBF" target="_blank">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a class="social-link" href="https://youtube.com/@mohaz_officiel?si=JAMMxS2KUPcKdvbD" target="_blank">
+<i class="fab fa-youtube"></i>
+</a>
+<a class="social-link" href="#">
+<i class="fab fa-instagram"></i>
+</a>
+</div>
+</div>
+<div class="contact-form">
+<h3>Envoyez-nous un message</h3>
+<form id="contactForm">
+<div class="form-group">
+<label for="name">Nom complet</label>
+<input class="form-control" id="name" required="" type="text"/>
+</div>
+<div class="form-group">
+<label for="email">Adresse email</label>
+<input class="form-control" id="email" required="" type="email"/>
+</div>
+<div class="form-group">
+<label for="phone">Téléphone</label>
+<input class="form-control" id="phone" type="tel"/>
+</div>
+<div class="form-group">
+<label for="message">Message</label>
+<textarea class="form-control" id="message" required=""></textarea>
+</div>
+<button class="btn" type="submit">Envoyer le message</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Boutons flottants -->
+<a class="whatsapp-btn" href="https://wa.me/22666822760" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+<div class="scroll-top">
+<i class="fas fa-arrow-up"></i>
+</div>
+<!-- Footer -->
+<footer>
+<div class="footer-logo">
+<img alt="Logo MOHAZ TELECOM" class="logo-img" src="https://i.ibb.co/wNh3pNYg/logo-mohaz.png"/>
+</div>
+<p class="footer-text">© 2023 MOHAZ TELECOM. Tous droits réservés. Conçu avec passion pour connecter votre monde.</p>
+<p class="footer-text">Développé avec ❤️ par Élie K.</p>
+</footer>
+<script>
+        // Menu mobile
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navMenu = document.querySelector('nav ul');
+        
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenu.querySelector('i').classList.toggle('fa-bars');
+            mobileMenu.querySelector('i').classList.toggle('fa-times');
+        });
+        
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+                mobileMenu.querySelector('i').classList.remove('fa-times');
+            });
+        });
+        
+        // Effet de scroll doux pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Effet de header au scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Bouton retour en haut
+            const scrollTopBtn = document.querySelector('.scroll-top');
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        // Bouton retour en haut
+        document.querySelector('.scroll-top').addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Animation des cartes services au scroll
+        const serviceCards = document.querySelectorAll('.service-card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        serviceCards.forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(30px)";
+            card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+            observer.observe(card);
+        });
+        
+        // Effet de saisie automatique (typing effect)
+        const typingText = document.querySelector('.typing-text');
+        const texts = ["Téléphones, Accessoires, Wifi, Réparation...", "Des solutions sur mesure...", "Connectivité optimale...", "MOHAZ TELECOM a tout !"];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function type() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                // Effacer un caractère
+                charIndex--;
+                typingText.textContent = currentText.substring(0, charIndex);
+            } else {
+                // Ajouter un caractère
+                charIndex++;
+                typingText.textContent = currentText.substring(0, charIndex);
+            }
+            
+            // Déterminer la vitesse de frappe
+            let typeSpeed = 100;
+            
+            if (isDeleting) {
+                typeSpeed /= 2; // Suppression plus rapide
+            }
+            
+            // Si le texte est complètement affiché
+            if (!isDeleting && charIndex === currentText.length) {
+                isDeleting = true;
+                typeSpeed = 1500; // Pause avant de commencer à supprimer
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length; // Passer au texte suivant
+            }
+            
+            setTimeout(type, typeSpeed);
+        }
+        
+        // Démarrer l'animation après un court délai
+        setTimeout(type, 1000);
+        
+        // Gestion du formulaire de contact
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Ici, normalement, on enverrait les données à un serveur
+            // Pour cet exemple, on simule juste un envoi réussi
+            
+            // Afficher un message de succès
+            alert('Merci pour votre message ! Nous vous répondrons dans les plus brefs délais.');
+            
+            // Réinitialiser le formulaire
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
